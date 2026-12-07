@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>PFO Africa · Flyers du groupe et des filiales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;1,6..96,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1D377E;--ink:#14213F;--paper:#F7F5F0;--acc:#C9A45C}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Montserrat,sans-serif;color:var(--ink);background:var(--paper)}
+header{background:var(--navy);color:#fff;padding:56px 6vw 40px}
+header img{height:48px;display:block;margin-bottom:34px}
+h1{font-family:'Bodoni Moda',serif;font-weight:500;font-size:clamp(32px,5vw,58px);line-height:1.05}
+h1 em{color:#E9CB8A}
+header p{margin-top:14px;opacity:.8;font-size:15px;max-width:44em;line-height:1.5}
+.dl{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.dl a{color:var(--navy);background:#fff;text-decoration:none;font-weight:600;font-size:13px;padding:10px 16px}
+nav{position:sticky;top:0;z-index:5;background:rgba(247,245,240,.96);backdrop-filter:blur(6px);border-bottom:1px solid #e2ddd2;padding:14px 6vw;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+nav button{font:600 13px Montserrat;border:1.5px solid #cfc8b8;background:#fff;color:var(--ink);padding:8px 14px;border-radius:99px;cursor:pointer;display:flex;align-items:center;gap:8px}
+nav button i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+nav button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+nav .sep{flex:1}
+nav .v button{border-radius:0}
+main{padding:28px 6vw 80px}
+h2{font-family:'Bodoni Moda',serif;font-weight:500;font-size:30px;margin:28px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.card{background:#fff;border:1px solid #e6e1d6;display:flex;flex-direction:column}
+.card .im{aspect-ratio:1;background:#eee;cursor:zoom-in;overflow:hidden}
+.card .im img{width:100%;height:100%;object-fit:cover;display:block}
+.card .b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px}
+.card small{font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.card h3{font-family:'Bodoni Moda',serif;font-weight:500;font-size:21px;line-height:1.15}
+.card ul{list-style:none;font-size:13px;line-height:1.5;opacity:.85}
+.fm{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.fm button,.fm a{font:600 12px Montserrat;border:1px solid #d6d0c2;background:#fff;color:var(--ink);padding:6px 10px;cursor:pointer;text-decoration:none}
+.gab{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.gab figure{background:#fff;border:1px solid #e6e1d6}
+.gab img{width:100%;display:block}
+.gab figcaption{font-size:12px;font-weight:600;padding:8px}
+#lb{position:fixed;inset:0;background:rgba(10,16,32,.92);display:none;z-index:20;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+#lb.on{display:flex}
+#lb img{max-width:min(94vw,1100px);max-height:78vh;object-fit:contain;background:#fff}
+#lb .t{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+#lb .t button{font:600 12px Montserrat;background:#fff;border:0;padding:8px 12px;cursor:pointer}
+#lb .t button.on{background:var(--acc)}
+#lb .x{position:absolute;top:12px;right:16px;color:#fff;font-size:34px;background:none;border:0;cursor:pointer}
+footer{padding:30px 6vw;font-size:12px;opacity:.7}
+@media (max-width:600px){header{padding:36px 20px 28px}nav{padding:10px 14px;gap:6px}nav button{padding:7px 11px;font-size:12px}main{padding:18px 14px 60px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+ <img src="logo-pfoafrica-white.svg" alt="PFO Africa">
+ <h1>Flyers du groupe <em>et des filiales</em></h1>
+ <p>22 sujets, chacun en version sobre et en version colorée, aux formats post (1080×1080), story (1080×1920) et A5 imprimable.</p>
+ <div class="dl" id="dl"></div>
+</header>
+<nav>
+ <div id="f" style="display:flex;flex-wrap:wrap;gap:8px"></div><span class="sep"></span>
+ <div class="v" style="display:flex"><button data-v="coloree" class="on">Colorée</button><button data-v="sobre">Sobre</button></div>
+</nav>
+<main>
+ <div class="grid" id="g"></div>
+ <h2>Gabarits : une charte, sept déclinaisons</h2>
+ <div class="gab" id="gab"></div>
+</main>
+<footer>PFO Africa · pfoafrica.com</footer>
+<div id="lb"><button class="x" aria-label="Fermer">×</button><img alt=""><div class="t"></div></div>
+<script src="links.js?v=1"></script>
+<script>
+const LINKS=window.LINKS||{};
+fetch('data.json?v=1').then(r=>r.json()).then(D=>{
+ const C=Object.fromEntries(D.marques.map(m=>[m.k,m.acc]));let cur='tous',ver='coloree';
+ const f=document.getElementById('f');
+ [{k:'tous',nom:'Toutes les marques',acc:'#1D377E'},...D.marques].forEach(m=>{const b=document.createElement('button');b.dataset.k=m.k;b.style.setProperty('--c',m.acc);b.innerHTML=(m.k==='tous'?'':'<i></i>')+m.nom;if(m.k==='tous')b.className='on';b.onclick=()=>{cur=m.k;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));draw()};f.appendChild(b)});
+ document.querySelectorAll('.v button').forEach(b=>b.onclick=()=>{ver=b.dataset.v;document.querySelectorAll('.v button').forEach(x=>x.classList.toggle('on',x===b));draw()});
+ const g=document.getElementById('g');
+ function draw(){g.innerHTML='';D.items.filter(i=>cur==='tous'||i.m===cur).forEach(i=>{const c=document.createElement('article');c.className='card';c.style.setProperty('--c',C[i.m]);
+  c.innerHTML=`<div class="im"><img loading="lazy" src="img/${i.id}_${ver}_post.jpg" alt="${i.titre}"></div><div class="b"><small>${i.nom} · ${i.sujet}</small><h3>${i.titre}</h3><ul>${i.chiffres.map(x=>'<li>'+x+'</li>').join('')}</ul><div class="fm"><button data-s="post">Post</button><button data-s="story">Story</button><button data-s="a5">A5</button><button data-s="en-main">En main</button><button data-s="au-mur">Au mur</button><button data-s="sur-telephone">Téléphone</button><a href="a5/PFO_${i.id}_${ver}_a5.pdf" target="_blank" rel="noopener">PDF A5</a></div></div>`;
+  c.querySelector('.im').onclick=()=>open(i,'post');c.querySelectorAll('.fm button').forEach(b=>b.onclick=()=>open(i,b.dataset.s));g.appendChild(c)})}
+ const lb=document.getElementById('lb'),li=lb.querySelector('img'),lt=lb.querySelector('.t');
+ function src(i,s){return ['post','story','a5'].includes(s)?`img/${i.id}_${ver}_${s}.jpg`:`img/${i.id}_${s}.jpg`}
+ function open(i,s){lt.innerHTML='';[['post','Post'],['story','Story'],['a5','A5'],['en-main','En main'],['au-mur','Au mur'],['sur-telephone','Téléphone']].forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;b.className=k===s?'on':'';b.onclick=()=>open(i,k);lt.appendChild(b)});li.src=src(i,s);li.alt=i.titre;lb.classList.add('on')}
+ lb.onclick=e=>{if(e.target===lb||e.target.classList.contains('x'))lb.classList.remove('on')};document.onkeydown=e=>{if(e.key==='Escape')lb.classList.remove('on')};
+ const gab=document.getElementById('gab');D.marques.forEach(m=>['sobre','coloree'].forEach(v=>{gab.insertAdjacentHTML('beforeend',`<figure><img loading="lazy" src="img/gab_${m.k}_${v}.jpg" alt="Gabarit ${m.nom}"><figcaption>${m.nom} · ${v==='sobre'?'sobre':'colorée'}</figcaption></figure>`)}));
+ const dl=document.getElementById('dl');[['slides','Planche Google Slides'],['pdf','Planche PDF'],['drive','Dossier de tous les fichiers']].forEach(([k,n])=>{if(LINKS[k])dl.insertAdjacentHTML('beforeend',`<a href="${LINKS[k]}" target="_blank" rel="noopener">${n}</a>`)});
+ draw()});
+</script>
+</body>
+</html>
