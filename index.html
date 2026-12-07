@@ -23,7 +23,16 @@ nav button{font:600 13px Montserrat;border:1.5px solid #cfc8b8;background:#fff;c
 nav button i{width:10px;height:10px;border-radius:50%;background:var(--c)}
 nav button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 nav .sep{flex:1}
-nav .v button{border-radius:0}
+nav .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%}
+nav .row b{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;min-width:64px}
+nav .s button{border-radius:0}
+.cnt{font-size:13px;opacity:.7;margin-bottom:14px}
+.card .im.story{aspect-ratio:1}
+.card .tagst{display:inline-block;font-weight:700;font-size:10px;letter-spacing:.14em;text-transform:uppercase;background:var(--ink);color:#fff;padding:3px 7px;align-self:flex-start}
+.pl{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.pl a{display:block;background:#fff;border:1px solid #e6e1d6;color:var(--ink);text-decoration:none}
+.pl img{width:100%;display:block}
+.pl span{display:block;font-size:13px;font-weight:600;padding:10px 12px}
 main{padding:28px 6vw 80px}
 h2{font-family:'Bodoni Moda',serif;font-weight:500;font-size:30px;margin:28px 0 16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
@@ -48,22 +57,25 @@ h2{font-family:'Bodoni Moda',serif;font-weight:500;font-size:30px;margin:28px 0 
 #lb .t button.on{background:var(--acc)}
 #lb .x{position:absolute;top:12px;right:16px;color:#fff;font-size:34px;background:none;border:0;cursor:pointer}
 footer{padding:30px 6vw;font-size:12px;opacity:.7}
-@media (max-width:600px){header{padding:36px 20px 28px}nav{padding:10px 14px;gap:6px}nav button{padding:7px 11px;font-size:12px}main{padding:18px 14px 60px}.grid{grid-template-columns:1fr}}
+@media (max-width:600px){header{padding:36px 20px 28px}nav{padding:10px 14px;gap:6px}nav .row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px}nav .row::-webkit-scrollbar{display:none}nav .row b{min-width:auto}nav button{padding:7px 11px;font-size:12px;white-space:nowrap;flex:none}.pl{grid-template-columns:1fr}main{padding:18px 14px 60px}.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header>
  <img src="logo-pfoafrica-white.svg" alt="PFO Africa">
  <h1>Flyers du groupe <em>et des filiales</em></h1>
- <p>22 sujets, chacun en version sobre et en version colorée, aux formats post (1080×1080), story (1080×1920) et A5 imprimable.</p>
+ <p>22 sujets en version sobre et colorée (post, story, A5 imprimable), et quatre nouveaux styles pour les sept marques : éditorial, typographie, 3D isométrique et duotone (post 1080×1080 et story 1080×1920).</p>
  <div class="dl" id="dl"></div>
 </header>
 <nav>
- <div id="f" style="display:flex;flex-wrap:wrap;gap:8px"></div><span class="sep"></span>
- <div class="v" style="display:flex"><button data-v="coloree" class="on">Colorée</button><button data-v="sobre">Sobre</button></div>
+ <div class="row s"><b>Style</b><span id="fs" style="display:contents"></span></div>
+ <div class="row"><b>Marque</b><span id="f" style="display:contents"></span></div>
 </nav>
 <main>
+ <p class="cnt" id="cnt"></p>
  <div class="grid" id="g"></div>
+ <h2>Planches par style</h2>
+ <div class="pl" id="pl"></div>
  <h2>Gabarits : une charte, sept déclinaisons</h2>
  <div class="gab" id="gab"></div>
 </main>
@@ -72,19 +84,28 @@ footer{padding:30px 6vw;font-size:12px;opacity:.7}
 <script src="links.js?v=2"></script>
 <script>
 const LINKS=window.LINKS||{};
-fetch('data.json?v=4').then(r=>r.json()).then(D=>{
- const C=Object.fromEntries(D.marques.map(m=>[m.k,m.acc]));let cur='tous',ver='coloree';
- const f=document.getElementById('f');
- [{k:'tous',nom:'Toutes les marques',acc:'#1D377E'},...D.marques].forEach(m=>{const b=document.createElement('button');b.dataset.k=m.k;b.style.setProperty('--c',m.acc);b.innerHTML=(m.k==='tous'?'':'<i></i>')+m.nom;if(m.k==='tous')b.className='on';b.onclick=()=>{cur=m.k;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));draw()};f.appendChild(b)});
- document.querySelectorAll('.v button').forEach(b=>b.onclick=()=>{ver=b.dataset.v;document.querySelectorAll('.v button').forEach(x=>x.classList.toggle('on',x===b));draw()});
- const g=document.getElementById('g');
- function draw(){g.innerHTML='';D.items.filter(i=>cur==='tous'||i.m===cur).forEach(i=>{const c=document.createElement('article');c.className='card';c.style.setProperty('--c',C[i.m]);
-  c.innerHTML=`<div class="im"><img loading="lazy" src="img/${i.id}_${ver}_post.jpg" alt="${i.titre}"></div><div class="b"><small>${i.nom} · ${i.sujet}</small><h3>${i.titre}</h3><ul>${i.chiffres.map(x=>'<li>'+x+'</li>').join('')}</ul><div class="fm"><button data-s="post">Post</button><button data-s="story">Story</button><button data-s="a5">A5</button><button data-s="en-main">En main</button><button data-s="au-mur">Au mur</button><button data-s="sur-telephone">Téléphone</button><a href="a5/PFO_${i.id}_${ver}_a5.pdf" target="_blank" rel="noopener">PDF A5</a></div></div>`;
+fetch('data.json?v=5').then(r=>r.json()).then(D=>{
+ const C=Object.fromEntries(D.marques.map(m=>[m.k,m.acc])), SN=Object.fromEntries(D.styles.map(s=>[s.k,s.nom]));
+ const q=new URLSearchParams(location.search);let cur=q.get('m')||'tous',sty=q.get('style')||'tous';
+ const cards=[];
+ D.items2.forEach(i=>cards.push({...i,k:i.st,img:s=>`st/${i.st}_${i.m}_${s}.jpg`,fm:[['post','Post'],['story','Story']]}));
+ ['coloree','sobre'].forEach(v=>D.items.forEach(i=>cards.push({...i,k:v,img:s=>['post','story','a5'].includes(s)?`img/${i.id}_${v}_${s}.jpg`:`img/${i.id}_${s}.jpg`,
+   fm:[['post','Post'],['story','Story'],['a5','A5'],['en-main','En main'],['au-mur','Au mur'],['sur-telephone','Téléphone']],pdf:`a5/PFO_${i.id}_${v}_a5.pdf`})));
+ function btns(el,list,get,set){list.forEach(m=>{const b=document.createElement('button');b.dataset.k=m.k;if(m.acc)b.style.setProperty('--c',m.acc);b.innerHTML=(m.acc&&m.k!=='tous'?'<i></i>':'')+m.nom;b.className=get()===m.k?'on':'';b.onclick=()=>{set(m.k);el.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));draw()};el.appendChild(b)})}
+ const f=document.getElementById('f'),fs=document.getElementById('fs');
+ btns(fs,[{k:'tous',nom:'Tous les styles'},...['A','B','C','D'].map(k=>({k,nom:SN[k]})),{k:'coloree',nom:'Colorée'},{k:'sobre',nom:'Sobre'}],()=>sty,v=>sty=v);
+ btns(f,[{k:'tous',nom:'Toutes les marques',acc:'#1D377E'},...D.marques],()=>cur,v=>cur=v);
+ const g=document.getElementById('g'),cnt=document.getElementById('cnt');
+ function draw(){g.innerHTML='';const L=cards.filter(i=>(cur==='tous'||i.m===cur)&&(sty==='tous'||i.k===sty));
+  cnt.textContent=L.length+' flyer'+(L.length>1?'s':'');
+  const u=new URL(location);u.searchParams.set('style',sty);u.searchParams.set('m',cur);history.replaceState(null,'',u);
+  L.forEach(i=>{const c=document.createElement('article');c.className='card';c.style.setProperty('--c',C[i.m]);
+  c.innerHTML=`<div class="im"><img loading="lazy" src="${i.img('post')}" alt="${i.titre}"></div><div class="b"><span class="tagst">${SN[i.k]}</span><small>${i.nom} · ${i.sujet}</small><h3>${i.titre}</h3><ul>${i.chiffres.map(x=>'<li>'+x+'</li>').join('')}</ul><div class="fm">${i.fm.map(([k,n])=>`<button data-s="${k}">${n}</button>`).join('')}${i.pdf?`<a href="${i.pdf}" target="_blank" rel="noopener">PDF A5</a>`:''}</div></div>`;
   c.querySelector('.im').onclick=()=>open(i,'post');c.querySelectorAll('.fm button').forEach(b=>b.onclick=()=>open(i,b.dataset.s));g.appendChild(c)})}
  const lb=document.getElementById('lb'),li=lb.querySelector('img'),lt=lb.querySelector('.t');
- function src(i,s){return ['post','story','a5'].includes(s)?`img/${i.id}_${ver}_${s}.jpg`:`img/${i.id}_${s}.jpg`}
- function open(i,s){lt.innerHTML='';[['post','Post'],['story','Story'],['a5','A5'],['en-main','En main'],['au-mur','Au mur'],['sur-telephone','Téléphone']].forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;b.className=k===s?'on':'';b.onclick=()=>open(i,k);lt.appendChild(b)});li.src=src(i,s);li.alt=i.titre;lb.classList.add('on')}
+ function open(i,s){lt.innerHTML='';i.fm.forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;b.className=k===s?'on':'';b.onclick=()=>open(i,k);lt.appendChild(b)});li.src=i.img(s);li.alt=i.titre;lb.classList.add('on')}
  lb.onclick=e=>{if(e.target===lb||e.target.classList.contains('x'))lb.classList.remove('on')};document.onkeydown=e=>{if(e.key==='Escape')lb.classList.remove('on')};
+ const pl=document.getElementById('pl');['A','B','C','D'].forEach(k=>pl.insertAdjacentHTML('beforeend',`<a href="planches/PFO_planche_style-${k}.jpg" target="_blank" rel="noopener"><img loading="lazy" src="planches/PFO_planche_style-${k}.jpg" alt="Planche style ${SN[k]}"><span>Style ${k} · ${SN[k]}</span></a>`));
  const gab=document.getElementById('gab');D.marques.forEach(m=>['sobre','coloree'].forEach(v=>{gab.insertAdjacentHTML('beforeend',`<figure><img loading="lazy" src="img/gab_${m.k}_${v}.jpg" alt="Gabarit ${m.nom}"><figcaption>${m.nom} · ${v==='sobre'?'sobre':'colorée'}</figcaption></figure>`)}));
  const dl=document.getElementById('dl');[['slides','Planche Google Slides'],['pdf','Planche PDF'],['drive','Dossier de tous les fichiers']].forEach(([k,n])=>{if(LINKS[k])dl.insertAdjacentHTML('beforeend',`<a href="${LINKS[k]}" target="_blank" rel="noopener">${n}</a>`)});
  draw()});
