@@ -1,1 +1,1 @@
-window.LINKS={};
+window.LINKS={"slides": "https://docs.google.com/presentation/d/1UVKOguwF0mMTLhTCzxLt20FY2DhYAENFGHM9gbZ7BgI/edit?usp=sharing", "pdf": "https://docs.google.com/presentation/d/1UVKOguwF0mMTLhTCzxLt20FY2DhYAENFGHM9gbZ7BgI/export/pdf", "drive": "https://drive.google.com/drive/folders/1w1X6GKud_4dGiiHSKyS3N_z1qMC-LETC?usp=sharing"};

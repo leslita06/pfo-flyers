@@ -69,10 +69,10 @@ footer{padding:30px 6vw;font-size:12px;opacity:.7}
 </main>
 <footer>PFO Africa · pfoafrica.com</footer>
 <div id="lb"><button class="x" aria-label="Fermer">×</button><img alt=""><div class="t"></div></div>
-<script src="links.js?v=1"></script>
+<script src="links.js?v=2"></script>
 <script>
 const LINKS=window.LINKS||{};
-fetch('data.json?v=1').then(r=>r.json()).then(D=>{
+fetch('data.json?v=2').then(r=>r.json()).then(D=>{
  const C=Object.fromEntries(D.marques.map(m=>[m.k,m.acc]));let cur='tous',ver='coloree';
  const f=document.getElementById('f');
  [{k:'tous',nom:'Toutes les marques',acc:'#1D377E'},...D.marques].forEach(m=>{const b=document.createElement('button');b.dataset.k=m.k;b.style.setProperty('--c',m.acc);b.innerHTML=(m.k==='tous'?'':'<i></i>')+m.nom;if(m.k==='tous')b.className='on';b.onclick=()=>{cur=m.k;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));draw()};f.appendChild(b)});
